@@ -1,0 +1,73 @@
+# usePagination()
+
+The `usePagination()` hook provides managed pagination state with async data fetching.  
+Use this for handling lists with server-side or client-side pagination in React.
+
+### Import
+
+```jsx
+import { usePagination } from 'react-haiku';
+```
+
+### Usage
+
+import { UsePaginationDemo } from '../../demo/UsePaginationDemo.tsx';
+
+<UsePaginationDemo />
+
+```jsx
+import { usePagination } from 'react-haiku';
+
+async function fetchUsers(page) {
+  const res = await fetch(`/api/users?page=${page}`);
+  const json = await res.json();
+  return { data: json.users, totalPages: json.totalPages };
+}
+
+export const Component = () => {
+  const { data, currentPage, totalPages, loading, error, nextPage, prevPage } =
+    usePagination({ fetcher: fetchUsers, initialPage: 1 });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Something went wrong!</p>;
+
+  return (
+    <>
+      <ul>
+        {data.map((user) => (
+          <li key={user.id}>{user.name}</li>
+        ))}
+      </ul>
+      <div>
+        <button onClick={prevPage} disabled={currentPage === 1}>
+          Previous
+        </button>
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
+        <button onClick={nextPage} disabled={currentPage === totalPages}>
+          Next
+        </button>
+      </div>
+    </>
+  );
+};
+```
+
+### API
+
+#### Arguments
+
+- `fetcher` - A function that retrieves data for a given page.  
+  Must return a promise resolving to `{ data: T[], totalPages: number }`. (required)
+- `initialPage` - Starting page number. Defaults to `1`.
+
+#### Returns
+
+- `data` - The array of items for the current page.
+- `currentPage` - The currently active page number.
+- `totalPages` - The total number of available pages.
+- `loading` - Boolean indicating if a request is in progress.
+- `error` - Any error caught during the fetch.
+- `nextPage` - Function to go to the next page (if available).
+- `prevPage` - Function to go to the previous page (if available).
