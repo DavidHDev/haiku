@@ -14,6 +14,10 @@ import { useDevToolsDetector } from 'react-haiku';
 
 ### Usage
 
+import { UseDevToolsDetectorDemo } from '../../demo/UseDevToolsDetectorDemo.jsx';
+
+<UseDevToolsDetectorDemo />
+
 This hook can be used to conditionally render components or trigger actions when a user opens the developer console.
 
 #### General
@@ -38,7 +42,7 @@ export const DevToolsStatus = () => {
       </p>
     </>
   );
-}
+};
 ```
 
 #### Customization
@@ -57,12 +61,10 @@ export const CustomizedDetector = () => {
 
   return (
     <>
-      <b>
-        {isDevToolsOpen ? 'Debugger Detected!' : 'All Clear!'}
-      </b>
+      <b>{isDevToolsOpen ? 'Debugger Detected!' : 'All Clear!'}</b>
     </>
   );
-}
+};
 ```
 
 ---
@@ -79,8 +81,8 @@ The hook's detection method is based on a clever interaction between a Web Worke
 
 4.  **Determining the State**:
 
-      * ✅ **If DevTools are closed**, the browser ignores the `debugger;` statement. The worker instantly sends back the `pong` message. The hook receives it, cancels the timer, and knows the DevTools are closed (`isDevToolsOpen` is `false`).
-      * 🧐 **If DevTools are open**, the `debugger;` statement pauses the worker's execution. The worker gets stuck and never sends the `pong` message. The hook's timer runs out, which signals that the DevTools must be open (`isDevToolsOpen` is `true`).
+    - ✅ **If DevTools are closed**, the browser ignores the `debugger;` statement. The worker instantly sends back the `pong` message. The hook receives it, cancels the timer, and knows the DevTools are closed (`isDevToolsOpen` is `false`).
+    - 🧐 **If DevTools are open**, the `debugger;` statement pauses the worker's execution. The worker gets stuck and never sends the `pong` message. The hook's timer runs out, which signals that the DevTools must be open (`isDevToolsOpen` is `true`).
 
 This entire check-and-response cycle repeats at a set interval, providing a live status of the developer console.
 
@@ -90,13 +92,13 @@ This entire check-and-response cycle repeats at a set interval, providing a live
 
 This hook accepts a single optional argument:
 
-  - `options` - An optional configuration object to customize the detector's behavior.
+- `options` - An optional configuration object to customize the detector's behavior.
 
 The `options` object can contain the following properties:
 
-  - `checkIntervalMs` (optional): A `number` representing the interval in milliseconds to check for DevTools. **Default**: `1000`.
-  - `pingMessage` (optional): A `string` for the custom message sent to the worker to initiate a check. **Default**: `'ping'`.
-  - `pongMessage` (optional): A `string` for the custom message the worker sends back if it is not paused by the debugger. **Default**: `'pong'`.
+- `checkIntervalMs` (optional): A `number` representing the interval in milliseconds to check for DevTools. **Default**: `1000`.
+- `pingMessage` (optional): A `string` for the custom message sent to the worker to initiate a check. **Default**: `'ping'`.
+- `pongMessage` (optional): A `string` for the custom message the worker sends back if it is not paused by the debugger. **Default**: `'pong'`.
 
 ---
 
@@ -104,4 +106,4 @@ The `options` object can contain the following properties:
 
 The hook returns a single reactive boolean state:
 
-  - **`isDevToolsOpen`**: A `boolean` that is `true` if the developer tools are detected as open, and `false` otherwise.
+- **`isDevToolsOpen`**: A `boolean` that is `true` if the developer tools are detected as open, and `false` otherwise.
