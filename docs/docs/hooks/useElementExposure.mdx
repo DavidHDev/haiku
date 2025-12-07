@@ -1,0 +1,72 @@
+# useElementExposure()
+
+The `useElementExposure()` hook tracks how long a user has spent actively viewing a specific element, automatically pausing when the element is hidden or the user switches tabs.
+
+### Import
+
+    import { useElementExposure } from 'react-haiku';
+
+### Usage
+
+import BrowserOnly from '@docusaurus/BrowserOnly';
+import { UseElementExposureDemo } from '../../demo/UseElementExposureDemo.jsx';
+
+<BrowserOnly fallback={<div>Loading demo...</div>}>
+  {() => <UseElementExposureDemo />}
+</BrowserOnly>
+
+    import { useRef } from 'react';
+    import { useElementExposure } from 'react-haiku';
+
+    export const Component = () => {
+      const elementRef = useRef(null);
+      const { exposureSeconds } = useElementExposure(elementRef, {
+        threshold: 0.5,
+      });
+
+      return (
+        <div ref={elementRef}>
+          <p>This element has been visible for {exposureSeconds} seconds</p>
+        </div>
+      );
+    }
+
+### Parameters
+
+**elementRef** (required)  
+A React ref attached to the DOM element you want to track.
+
+**options** (optional)  
+An object with the following properties:
+
+- `threshold` - A number between 0 and 1 that determines how much of the element must be visible before tracking starts (default: 0)
+- `root` - The element used as the viewport for checking visibility (default: null)
+- `rootMargin` - Margin around the root element (default: '0px')
+
+### Returns
+
+**exposureSeconds**  
+The total number of seconds the element has been actively visible to the user.
+
+### Features
+
+- Automatically pauses when the user switches tabs or minimizes the window
+- Uses IntersectionObserver for precise viewport detection
+- Uses Page Visibility API to handle tab/window focus changes
+- Updates in real-time every second while the element is visible
+- Configurable visibility threshold for different tracking needs
+
+### Use Cases
+
+- Analytics for measuring ad visibility
+- Tracking content engagement time
+- Measuring user attention on specific elements
+- Video or ad monetization tracking
+- Scroll depth and viewport analytics
+
+### Notes
+
+- The hook requires a React ref attached to a DOM element
+- The timer pauses automatically when the element leaves the viewport or the page becomes hidden
+- Returns integer seconds (rounded down)
+- Works with any type of element (div, section, image, etc.)
