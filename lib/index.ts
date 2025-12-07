@@ -44,6 +44,7 @@ export { usePermission, UsePermissionState } from './hooks/usePermission';
 export { useTimer } from './hooks/useTimer';
 export { useWebSocket } from './hooks/useWebSocket';
 export { useGeolocation } from './hooks/useGeolocation';
+export { useElementExposure } from './hooks/useElementExposure';
 
 export { If } from './utils/If';
 export { Show } from './utils/Show';
